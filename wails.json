@@ -1,7 +1,7 @@
 {
   "$schema": "https://wails.io/schemas/config.v2.json",
-  "name": "localdev-manager",
-  "outputfilename": "LocalDev Manager",
+  "name": "mcmp",
+  "outputfilename": "mcmp",
   "frontend:install": "bun install",
   "frontend:build": "bun run build",
   "frontend:dev:watcher": "bun run dev",
