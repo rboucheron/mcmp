@@ -23,7 +23,7 @@ const (
 )
 
 const (
-	stopGracePeriod = 8 * time.Second
+	stopGracePeriod = 2 * time.Second
 	readyTimeout    = 90 * time.Second
 )
 
@@ -196,7 +196,7 @@ func (p *Process) pump(r io.Reader, stream string, wg *sync.WaitGroup) {
 }
 
 func (p *Process) waitReady(port int, done <-chan struct{}) {
-	addr := net.JoinHostPort("127.0.0.1", strconv.Itoa(port))
+	addr := net.JoinHostPort("localhost", strconv.Itoa(port))
 	deadline := time.Now().Add(readyTimeout)
 	for time.Now().Before(deadline) {
 		select {
