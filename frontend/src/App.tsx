@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Activity, AppWindow, ArrowUpRight, Check, ChevronDown, CircleDot, Code2, Copy, Database, ExternalLink, FileCode2, Folder, FolderOpen, Layers3, LoaderCircle, MoreHorizontal, Play, Plus, Search, Server, Settings2, Square, Terminal, Trash2, X } from "lucide-react";
-import { ClearProjectLogs, DeleteProject, GetMySQLStatus, GetProjectLogs, GetProjectStatus, GetProjects, OpenInBrowser, OpenProjectFolder, SaveProject, SelectDirectory, StartProject, StopProject, ToggleMySQL } from "../wailsjs/go/main/App";
+import { ClearProjectLogs, DeleteProject, GetMySQLStatus, GetProjectLogs, GetProjectStatus, GetProjects, OpenInBrowser, OpenInEditor, OpenProjectFolder, SaveProject, SelectDirectory, StartProject, StopProject, ToggleMySQL } from "../wailsjs/go/main/App";
 import { EventsOff, EventsOn } from "../wailsjs/runtime/runtime";
 import type { LogLine, ProcessStatus, Project, ProjectType } from "./types";
 
@@ -84,7 +84,7 @@ function App() {
           <div className="card-title-row"><h3>{p.name}</h3><span className="port">{p.port}</span></div><div className="project-path"><Folder size={14}/><span title={p.path}>{p.path}</span></div>
           <div className="card-footer"><div className="url-link" onClick={e=>{e.stopPropagation();if(s.state==="running")openURL(p)}}><span className={s.state==="running"?"url-dot live":"url-dot"}/><span>localhost:{p.port}</span>{s.state==="running"&&<ArrowUpRight size={13}/>}</div><div className="card-actions">
             <button className={s.state==="running"||s.state==="starting"?"button-stop":"button-start"} disabled={busy===p.id||s.state==="starting"} onClick={e=>{e.stopPropagation();void mutate(p.id,()=>s.state==="running"?StopProject(p.id):StartProject(p.id))}}>{busy===p.id?<LoaderCircle className="spin" size={14}/>:s.state==="running"?<Square size={13} fill="currentColor"/>:<Play size={14} fill="currentColor"/>}{s.state==="running"?"Stop":s.state==="starting"?"Starting":"Start"}</button>
-            <button className="icon-button" title="Open project folder" onClick={e=>{e.stopPropagation();void OpenProjectFolder(p.path)}}><FolderOpen size={16}/></button>
+            <button className="icon-button" title="Open project folder" onClick={e=>{e.stopPropagation();void OpenProjectFolder(p.path)}}><FolderOpen size={16}/></button><button className="icon-button" title="Open in Visual Studio Code" onClick={e=>{e.stopPropagation();void OpenInEditor(p.path)}}><Code2 size={16}/></button>
             <button className="icon-button" title="Delete project" onClick={e=>{e.stopPropagation();void remove(p)}}><Trash2 size={16}/></button>
           </div></div>
         </article>})}</div>}
