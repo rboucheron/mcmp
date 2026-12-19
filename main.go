@@ -14,7 +14,7 @@ var assets embed.FS
 func main() {
 	app := NewApp()
 	err := wails.Run(&options.App{
-		Title: "LocalDev Manager",
+		Title: "mcmp",
 		Width: 1280,
 		Height: 860,
 		MinWidth: 980,
