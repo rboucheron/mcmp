@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Activity, AppWindow, ArrowUpRight, Check, ChevronDown, CircleDot, Code2, Copy, Database, ExternalLink, FileCode2, Folder, FolderOpen, Layers3, LoaderCircle, MoreHorizontal, Play, Plus, Search, Server, Settings2, Square, Terminal, Trash2, X } from "lucide-react";
-import { ClearProjectLogs, DeleteProject, GetMySQLStatus, GetProjectLogs, GetProjectStatus, GetProjects, OpenInBrowser, OpenInEditor, OpenProjectFolder, SaveProject, SelectDirectory, StartProject, StopProject, ToggleMySQL } from "../wailsjs/go/main/App";
+import { ClearProjectLogs, DeleteProject, GetMySQLStatus, GetProjectLogs, GetProjectStatus, GetProjects, OpenInBrowser, OpenInEditor, OpenProjectFolder, SaveProject, SelectDirectory, StartProject, StopProject, ToggleMySQL } from "./api";
 import { EventsOff, EventsOn } from "../wailsjs/runtime/runtime";
 import type { LogLine, ProcessStatus, Project, ProjectType } from "./types";
 
