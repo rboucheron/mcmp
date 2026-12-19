@@ -53,18 +53,18 @@ function App() {
   const toggleType=(type:ProjectType)=>setDraft(d=>({...d,type,entry_dir:type==="php"?(d.entry_dir||"public"):""}));
   const copyLogs=async()=>{try{await navigator.clipboard.writeText(logs.map(l=>l.text).join("\n"));}catch(e){setError(String(e));}};
   const clearLogs=async()=>{if(selected){await ClearProjectLogs(selected);setLogs([]);}};
-  const remove=async(p:Project)=>{if(!window.confirm(`Delete "${p.name}" from LocalDev Manager?`))return;await mutate(p.id,()=>DeleteProject(p.id));if(selected===p.id){setSelected("");setLogs([]);}};
+  const remove=async(p:Project)=>{if(!window.confirm(`Delete "${p.name}" from mcmp?`))return;await mutate(p.id,()=>DeleteProject(p.id));if(selected===p.id){setSelected("");setLogs([]);}};
   const openURL=(p:Project)=>void mutate(p.id,()=>OpenInBrowser(`http://localhost:${p.port}`));
   const statusLabel=(s?:ProcessStatus)=>s?.state==="running"?"Running":s?.state==="starting"?"Starting":"Stopped";
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark"><Layers3 size={19}/></div><div><strong>localdev</strong><span>MANAGER</span></div></div>
+      <div className="brand"><div className="brand-mark"><Layers3 size={19}/></div><div><strong>mcmp</strong></div></div>
       <div className="workspace-label">WORKSPACE</div>
       <div className="nav-item active"><AppWindow size={17}/> Projects <span className="nav-count">{projects.length}</span></div>
       <div className="sidebar-bottom">
         <div className="sidebar-card"><div className="sidebar-card-icon"><Activity size={17}/></div><div><b>{running} active</b><span>Local processes</span></div><span className="live-dot"/></div>
-        <div className="profile"><div className="avatar">LD</div><div><b>Local workspace</b><span>On this Mac</span></div><MoreHorizontal size={18}/></div>
+        <div className="profile"><div className="avatar">MC</div><div><b>Local workspace</b><span>On this Mac</span></div><MoreHorizontal size={18}/></div>
       </div>
     </aside>
     <main className="main">
@@ -88,7 +88,7 @@ function App() {
             <button className="icon-button" title="Delete project" onClick={e=>{e.stopPropagation();void remove(p)}}><Trash2 size={16}/></button>
           </div></div>
         </article>})}</div>}
-        <div className="section-foot"><span><span className="live-dot"/> All services run locally on your Mac</span><span>LOCALDEV MANAGER <b>·</b> MVP</span></div>
+        <div className="section-foot"><span><span className="live-dot"/> All services run locally on your Mac</span><span>MCMP <b>·</b> MVP</span></div>
       </section>
       <section className={`logs-panel ${logOpen?"":"collapsed"}`}>
         <div className="logs-header"><button className="logs-heading" onClick={()=>setLogOpen(v=>!v)}><Terminal size={16}/><b>Console</b><span className="console-divider"/><span className="console-name">{active?.name||"Select a project"}</span><ChevronDown className={logOpen?"chevron-open":""} size={15}/></button><div className="logs-tools"><span className="log-count">{logs.length} lines</span><button onClick={()=>void clearLogs()} disabled={!selected}><X size={14}/> Clear</button><button onClick={()=>void copyLogs()} disabled={!logs.length}><Copy size={14}/> Copy</button></div></div>
@@ -101,7 +101,7 @@ function App() {
       <label className="field-label">Project folder<div className="path-picker"><input required value={draft.path} onChange={e=>setDraft(d=>({...d,path:e.target.value}))} placeholder="/Users/you/dev/project"/><button type="button" onClick={()=>void chooseFolder()}><FolderOpen size={16}/> Browse</button></div></label>
       <div className="field-row"><label className="field-label">Runtime<select value={draft.type} onChange={e=>toggleType(e.target.value as ProjectType)}><option value="php">PHP</option><option value="node">Node.js</option><option value="bun">Bun</option></select></label><label className="field-label">Port<input required type="number" min="1" max="65535" value={draft.port} onChange={e=>setDraft(d=>({...d,port:Number(e.target.value)}))}/></label></div>
       {draft.type==="php"?<label className="field-label">Document root<input value={draft.entry_dir} onChange={e=>setDraft(d=>({...d,entry_dir:e.target.value}))} placeholder="public"/></label>:<label className="field-label">Start command<input required value={draft.command} onChange={e=>setDraft(d=>({...d,command:e.target.value}))} placeholder={draft.type==="bun"?"bun run dev":"npm run dev"}/></label>}
-      <label className="checkbox-field"><input type="checkbox" checked={draft.auto_start} onChange={e=>setDraft(d=>({...d,auto_start:e.target.checked}))}/><span><b>Start automatically</b><small>Launch this server when LocalDev Manager opens.</small></span></label>
+      <label className="checkbox-field"><input type="checkbox" checked={draft.auto_start} onChange={e=>setDraft(d=>({...d,auto_start:e.target.checked}))}/><span><b>Start automatically</b><small>Launch this server when mcmp opens.</small></span></label>
       <div className="modal-footer"><button type="button" className="button-secondary" onClick={()=>setModal(false)}>Cancel</button><button className="button-primary" disabled={busy==="save"}>{busy==="save"?<LoaderCircle className="spin" size={15}/>:<Check size={16}/>} Save project</button></div>
     </form></div>}
   </div>;
